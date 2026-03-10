@@ -119,8 +119,43 @@ class Paciente:
     def ingresarVistas(self,v):
         self.__visitas[v.verFecha()]=v
 
-    def verificarExiste(self,f):
+    def verificarExiste(self,f:str):
         return f in self.__visitas
     def eliminarVisita(self,f):
         del self.__visitas[f]    
 
+class Sistema:
+    def __init__(self):
+        self.__pacientes = {} #la llave seria la cedula y el valor el paciente dueño de dicha cedula
+
+    def verificarExiste(self,c:int):
+        return c in self.__pacientes
+
+    def ingresarPac(self,p):
+        self.__pacientes[p.verCedula()]=p
+
+    def eliminarPac(self,c):
+        del self.__pacientes[c]
+
+    def verPac(self,c):
+        return self.__pacientes[c]
+
+    def cargarGuardar(self):
+        pass
+
+def validar(msj):
+    while True:
+        try:
+            valor = int(input(msj))
+            break
+        except ValueError:
+            print("Ingrese un dato numérico...")
+    return valor
+def validarf(msj):
+    while True:
+        try:
+            valor = float(input(msj))
+            break
+        except ValueError:
+            print("Ingrese un dato numérico...")
+    return valor
